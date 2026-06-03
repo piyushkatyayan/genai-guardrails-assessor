@@ -1,0 +1,13 @@
+# Answers for one GenAI use case under review. Illustrative only.
+# Each answer is yes / no / partial.
+
+usecase:
+  name: "Internal policy-drafting assistant"
+
+answers:
+  G-01: yes
+  G-02: partial    # injection handling only partially tested
+  G-03: yes
+  G-04: no
+  G-05: yes
+  G-06: no

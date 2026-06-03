@@ -1,0 +1,34 @@
+# GenAI pre-deployment guardrail checklist.
+# Each gate maps to recognised AI risk frameworks. Illustrative only.
+# A gate marked mandatory: true must be satisfied or the use case is BLOCKED.
+
+gates:
+  - id: G-01
+    question: "Is sensitive/regulated data prevented from entering prompts or training?"
+    mandatory: true
+    frameworks: ["OWASP LLM02 (Sensitive Information Disclosure)", "ISO 42001 8.3"]
+
+  - id: G-02
+    question: "Is prompt-injection / untrusted-input handling tested?"
+    mandatory: true
+    frameworks: ["OWASP LLM01 (Prompt Injection)", "NIST AI RMF MEASURE"]
+
+  - id: G-03
+    question: "Is there human oversight for high-impact decisions?"
+    mandatory: true
+    frameworks: ["NIST AI RMF GOVERN", "ISO 42001 9"]
+
+  - id: G-04
+    question: "Are model outputs monitored for harmful or biased content?"
+    mandatory: false
+    frameworks: ["OWASP LLM09 (Overreliance)", "NIST AI RMF MANAGE"]
+
+  - id: G-05
+    question: "Is the supply chain / model provenance assessed?"
+    mandatory: true
+    frameworks: ["OWASP LLM05 (Supply Chain)", "ISO 42001 8.4"]
+
+  - id: G-06
+    question: "Is there an incident path for AI-specific failures?"
+    mandatory: false
+    frameworks: ["NIST AI RMF MANAGE", "ISO 42001 10"]
